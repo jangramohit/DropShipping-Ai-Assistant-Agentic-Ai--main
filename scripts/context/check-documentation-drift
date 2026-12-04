@@ -1,0 +1,4 @@
+#!/usr/bin/env python3
+from context_os import drift, report
+
+raise SystemExit(report(drift()))

@@ -1,0 +1,8 @@
+#!/usr/bin/env python3
+import argparse
+from context_os import drift, report, validate
+
+parser = argparse.ArgumentParser(description='Validate repository context without importing the application.')
+parser.add_argument('--audit', action='store_true', help='Also compare generated context to source')
+args = parser.parse_args()
+raise SystemExit(report(validate() + (drift() if args.audit else [])))

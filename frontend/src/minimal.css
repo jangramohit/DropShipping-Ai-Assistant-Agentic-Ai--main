@@ -1,0 +1,272 @@
+/* Quiet, editorial workspace: restrained color, clear hierarchy, fewer ornaments. */
+:root {
+  --ink: #26362d;
+  --muted: #72796f;
+  --line: #e7e9e3;
+  --green: #304e3c;
+}
+body {
+  background: #fcfcfa;
+}
+.sidebar {
+  background: #f6f7f3;
+  border-right: 1px solid var(--line);
+}
+.brand {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -1.2px;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  font-size: 21px;
+}
+.workspace-label {
+  margin-top: 35px;
+  margin-bottom: 35px;
+}
+.nav-item {
+  padding-block: 12px;
+  border-radius: 5px;
+}
+.nav-item.selected {
+  background: #e7ece4;
+  color: #304e3c;
+  box-shadow: none;
+}
+.sidebar-bottom {
+  padding-top: 20px;
+}
+.workspace-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 14px 0;
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  color: #879080;
+}
+.workspace-footer span {
+  color: #a0a695;
+}
+.topbar {
+  background: #fcfcfa;
+}
+.market-label {
+  font-size: 11px;
+  color: #74806c;
+  display: flex;
+  gap: 12px;
+}
+.market-label span {
+  color: #b0b7a7;
+}
+.india-heading {
+  margin-bottom: 30px;
+}
+.india-heading h1 {
+  font-size: 43px;
+  letter-spacing: -1.4px;
+  line-height: 1.15;
+  margin-top: 14px;
+}
+.india-heading p {
+  font-size: 13px;
+  color: #77816e;
+}
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #8a937f;
+}
+.market-layout {
+  margin: 0 0 30px;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  align-items: start;
+}
+.research-brief {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 30px;
+}
+.research-brief h2 {
+  font-size: 28px;
+  margin: 14px 0 10px;
+}
+.research-brief > p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 27px;
+}
+.brief-query input,
+.form-grid input,
+.form-grid select {
+  background: #fdfefa;
+  border-color: #dfe4d8;
+  border-radius: 5px;
+}
+.form-grid label,
+.brief-query {
+  color: #64725b;
+  font-size: 11px;
+}
+.suggestion-chips {
+  gap: 6px;
+  margin-bottom: 27px;
+}
+.suggestion-chips button {
+  font-size: 9px;
+  border: 0;
+  border-radius: 3px;
+  background: #f4f6f0;
+  padding: 7px 9px;
+}
+.brief-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 27px;
+}
+.brief-footer > span {
+  font-size: 10px;
+}
+.button {
+  border-radius: 5px;
+  box-shadow: none;
+}
+.button:hover:not(:disabled) {
+  transform: none;
+}
+.search-pulse {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  padding: 4px 0 8px 28px;
+}
+.search-pulse .section-heading h2 {
+  font-size: 25px;
+}
+.pulse-dot {
+  display: none;
+}
+.search-pulse > p {
+  font-size: 11px;
+  line-height: 1.8;
+}
+.search-pulse li {
+  padding: 15px 0;
+  gap: 14px;
+}
+.search-pulse li > span {
+  font-size: 17px;
+  color: #b2b9a7;
+}
+.search-pulse li a {
+  font-size: 12px;
+}
+.search-pulse li small {
+  font-size: 9px;
+  color: #8a9480;
+}
+.pulse-source {
+  font-size: 11px;
+  margin-top: 18px;
+}
+.availability-note {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #808b73;
+  padding: 0 0 24px;
+  margin: 0;
+}
+.market-layout ~ .panel {
+  margin-top: 8px;
+}
+.panel {
+  background: #fff;
+  border-color: var(--line);
+  border-radius: 8px;
+}
+.report-overview .insight,
+.insight {
+  background: #f4f6f0;
+}
+.idea-card .idea-number {
+  color: #a5b199;
+  font-size: 28px;
+}
+.idea-card > h2 {
+  font-size: 26px;
+}
+.idea-price {
+  background: #f5f6f1;
+}
+.india-chip,
+.tag {
+  background: #f0f3eb;
+  color: #748263;
+  font-weight: 500;
+}
+.approval-card {
+  background: #f5f7f0;
+  border-color: #dfe5d5;
+}
+.guide-intro {
+  background: #f5f6f1;
+}
+.banner {
+  border-radius: 5px;
+}
+@media (max-width: 1100px) {
+  .market-layout {
+    grid-template-columns: 1fr;
+  }
+  .search-pulse {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 0;
+  }
+}
+@media (max-width: 900px) {
+  .workspace-footer {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .india-heading h1 {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+  .india-heading p {
+    font-size: 12px;
+  }
+  .research-brief {
+    padding: 23px 20px;
+  }
+  .research-brief h2 {
+    font-size: 27px;
+  }
+  .market-layout {
+    gap: 25px;
+  }
+  .brief-footer {
+    gap: 16px;
+  }
+  .search-pulse {
+    padding: 24px 0 0;
+  }
+  .market-label {
+    font-size: 10px;
+    gap: 7px;
+  }
+  .workspace-footer {
+    display: none;
+  }
+  .sidebar {
+    background: #f8f9f5;
+  }
+}
