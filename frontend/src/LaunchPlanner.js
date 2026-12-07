@@ -7,7 +7,19 @@ const isOverdue=task=>task.status!=='done'&&task.due_date<today();
 function Task({task,planId,onSave}){
   const [notes,setNotes]=useState(task.notes),[status,setStatus]=useState(task.status),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const changed=notes!==task.notes||status!==task.status;
-  async function save(){setBusy(true);setError('');try{onSave(await api(`/launches/${planId}/tasks/${task.id}`,{status,notes}));}catch(e){setError(serviceMessage(e.message));}finally{setBusy(false);}}
+  async function save(){
+    setBusy(true);setError('');
+    try{
+      const savedPlan=await api(`/launches/${planId}/tasks/${task.id}`,{status,notes});
+      const savedTask=savedPlan.tasks.find(item=>item.id===task.id);
+      if(savedTask){
+        // Apply server normalization only if the operator has not edited again during the save.
+        setNotes(current=>current===notes?savedTask.notes:current);
+        setStatus(current=>current===status?savedTask.status:current);
+      }
+      onSave(savedPlan);
+    }catch(e){setError(serviceMessage(e.message));}finally{setBusy(false);}
+  }
   return <article className={`launch-task task-${task.status}`}><div className="task-date"><span>{task.category}</span><time dateTime={task.due_date}>{new Date(task.due_date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</time>{isOverdue(task)&&<small>Overdue</small>}</div><div className="task-content"><h3>{task.title}</h3><p>{task.detail}</p><details><summary>Notes & blockers{task.notes?' · Notes saved':''}</summary><textarea aria-label={`Notes for ${task.title}`} value={notes} maxLength={2000} rows={3} onChange={e=>setNotes(e.target.value)} placeholder="Supplier contact, next step, or reason this is blocked…"/></details>{error&&<p role="alert">{error}</p>}</div><div className="task-actions"><select aria-label={`Status for ${task.title}`} value={status} onChange={e=>setStatus(e.target.value)}><option value="todo">To do</option><option value="blocked">Blocked</option><option value="done">Done</option></select><button className="button secondary small" disabled={busy||!changed} onClick={save}>{busy?'Saving…':changed?'Save changes':'Saved'}</button></div></article>;
 }
 export default function LaunchPlanner(){
