@@ -7,7 +7,7 @@ owner: unknown
 
 Generated; do not edit manually. Refresh from repository root with `python3 scripts/context/refresh-generated-context`.
 
-Source fingerprint: `8fa624d5133e462d0e4b52e5d0e6eaa81c4c745088650d21b9a6b24581a47e93`. No application imports, local dotenv values, runtime databases or network calls are used.
+Source fingerprint: `df4142f1ea65f16a0bc06314421efcead802fb8f39d53246ec24295ea36ed603`. No application imports, local dotenv values, runtime databases or network calls are used.
 
 Declared direct dependencies and static imports; not a transitive lockfile/security audit. Frontend side-effect CSS imports are included. Dynamic imports are not resolved.
 

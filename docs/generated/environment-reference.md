@@ -7,7 +7,7 @@ owner: unknown
 
 Generated; do not edit manually. Refresh from repository root with `python3 scripts/context/refresh-generated-context`.
 
-Source fingerprint: `dba3e2ce9b3482702716e7d22ed0b2b7aba3131136557d6d0ae0c7482d90e23f`. No application imports, local dotenv values, runtime databases or network calls are used.
+Source fingerprint: `15489dd82a27a51a82fc67cca19dcbcd95230fc08c0405d18d74287a31845baa`. No application imports, local dotenv values, runtime databases or network calls are used.
 
 Static names and usage sites only. Defaults and operational meaning are in [local development](../runbooks/local-development.md) and [integrations](../architecture/integrations.md). CRA/shell tooling also recognizes PORT, BROWSER and CI; these are not application reads listed below. Dynamic variable names and alternative JS env syntax require generator updates.
 
