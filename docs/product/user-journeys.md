@@ -1,7 +1,7 @@
 ---
 status: current
 owner: unknown
-last_verified: 2026-10-15
+last_verified: 2026-12-07
 applies_to:
   - frontend/src
   - backend/app/main.py
@@ -18,7 +18,7 @@ All actors below are the same unauthenticated local operator. API access itself 
 | Turn an idea into ad drafts | Select saved idea → `#sell` query identifies report/idea → fetch saved report → carry name/audience/language → operator supplies confirmed facts, price, variable cost/platforms/budget → queue and poll campaign | Refresh rehydrates source from URL; unknown idea shows error; facts and price are not automatically confirmed; generation failure can retry; nonpositive economics warns | Saved `campaigns`, copy/JSON export; [SellingStudio](../../frontend/src/SellingStudio.js), [selling](../../backend/app/selling.py) |
 | Listen to customers (`#voice`) | Own permitted review text; paste lines or load CSV → parser strips irrelevant columns/deduplicates → queue → poll list → inspect full original cited reviews | Wrong CSV shape/size or fewer than three unique reviews is rejected; unknown citations fail; demo explicitly illustrative; no findings is valid live output | Saved `voices` includes original reviews and finding counts; [CustomerVoice](../../frontend/src/CustomerVoice.js), [voice](../../backend/app/voice.py) |
 | Convert a review finding into work | Successful voice report and existing launch plan → choose plan → add supplier check | Invalid index/non-success report conflicts; missing plan/report returns 404; repeated same finding adds no duplicate | Task with report/review IDs, `todo` state and launch-day deadline in `launches`; voice router owns transaction |
-| Prepare a launch (`#launch`) | Product/date → create nine dated tasks → update statuses/notes → filter blockers/completed work | Invalid task/status rejected; pre-launch dates can already be overdue; date suggestions are not readiness guarantees | Saved checklist survives reload; [LaunchPlanner](../../frontend/src/LaunchPlanner.js), [launch](../../backend/app/launch.py) |
+| Prepare a launch (`#launch`) | Product/date → create nine dated tasks → update statuses/notes → filter to-do, overdue, blocked or completed work | Overdue shows unfinished tasks due before today in Asia/Kolkata (including blockers, excluding tasks due today); invalid task/status rejected; pre-launch dates can already be overdue; date suggestions are not readiness guarantees | Saved checklist survives reload; [LaunchPlanner](../../frontend/src/LaunchPlanner.js), [launch](../../backend/app/launch.py) |
 
 The public landing page (`/`, `#landing`) links into workspace Overview (`#home`); Guide is `#guide`. Aliases in [App.js](../../frontend/src/App.js) include `research`, `selling-studio`, `customer-voice`, `launch-planner` and `performance` → `launch`.
 
